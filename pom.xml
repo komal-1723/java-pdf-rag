@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================================
+         PROJECT INFORMATION
+         ============================================================ -->
+
+    <groupId>com.pdfqa</groupId>
+    <artifactId>java-pdf-rag</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>Java PDF RAG</name>
+    <description>
+        Standalone Java 17 PDF Question Answering System
+        using Retrieval-Augmented Generation (RAG)
+    </description>
+
+    <!-- ============================================================
+         PROPERTIES
+         ============================================================ -->
+
+    <properties>
+
+        <!-- Java -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- LangChain4j -->
+        <langchain4j.version>1.19.0</langchain4j.version>
+
+        <!-- Apache PDFBox -->
+        <pdfbox.version>3.0.8</pdfbox.version>
+
+        <!-- PostgreSQL JDBC -->
+        <postgresql.version>42.7.12</postgresql.version>
+
+        <!-- pgvector Java -->
+        <pgvector.version>0.1.6</pgvector.version>
+
+        <!-- Jackson -->
+        <jackson.version>2.20.0</jackson.version>
+
+        <!-- JUnit -->
+        <junit.version>5.13.4</junit.version>
+
+    </properties>
+
+    <!-- ============================================================
+         DEPENDENCIES
+         ============================================================ -->
+
+    <dependencies>
+
+        <!-- ========================================================
+             LANGCHAIN4J CORE
+             Java abstractions for LLM, embeddings and RAG
+             ======================================================== -->
+
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             LANGCHAIN4J OPENAI INTEGRATION
+             Used for:
+             - LLM API
+             - Embedding API
+             ======================================================== -->
+
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-open-ai</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             APACHE PDFBOX
+             Extracts text from text-based PDF documents
+             ======================================================== -->
+
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>${pdfbox.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             POSTGRESQL JDBC DRIVER
+             Java ↔ PostgreSQL communication
+             ======================================================== -->
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             PGVECTOR JAVA
+             PostgreSQL vector type support through JDBC
+             ======================================================== -->
+
+        <dependency>
+            <groupId>com.pgvector</groupId>
+            <artifactId>pgvector</artifactId>
+            <version>${pgvector.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             JACKSON
+             JSON serialization/deserialization
+             ======================================================== -->
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+
+        <!-- ========================================================
+             JUNIT
+             Testing
+             ======================================================== -->
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ============================================================
+         BUILD CONFIGURATION
+         ============================================================ -->
+
+    <build>
+
+        <plugins>
+
+            <!-- ====================================================
+                 MAVEN COMPILER PLUGIN
+                 Compiles the project using Java 17
+                 ==================================================== -->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+
+            <!-- ====================================================
+                 MAVEN SUREFIRE PLUGIN
+                 Runs JUnit tests
+                 ==================================================== -->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

@@ -1,0 +1,21 @@
+# Maven
+target/
+
+# Environment / secrets
+.env
+*.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local PDF files
+data/pdfs/*.pdf
